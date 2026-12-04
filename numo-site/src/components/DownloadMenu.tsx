@@ -143,27 +143,25 @@ export function DownloadMenu({
           className="mt-0.5 flex min-h-11 items-start justify-between gap-3 rounded-[10px] px-3 py-2.5 transition-colors duration-150 hover:bg-sunken"
         >
           <div>
-            {/* The badge never wraps inside its pill; without room beside the
-                name it moves under it. */}
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-navy">
-              <span>Zapstore</span>
-              <span className="whitespace-nowrap rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-semibold text-navy">
-                Auto-updates
-              </span>
-            </div>
+            <div className="text-sm font-semibold text-navy">Zapstore</div>
             <div className="text-caption mt-0.5 text-navy/70">
-              Signed Android app
+              Through the Zapstore app
               <span className="sr-only"> (opens in a new tab)</span>
             </div>
           </div>
         </a>
 
-        {/* The guide link answers like the rows above it (the One Link Style
+        {/* What holds for both rows sits under both: each install is a signed
+            release that updates automatically, so neither row claims it alone.
+            The guide link answers like the rows above it (the One Link Style
             Rule): same tint under the pointer, no underline. Without room for
             both, it drops under the note; the note carries the row's inset, so
             the link's label lines up with it either way. */}
         <div className="mt-2 flex flex-wrap items-center justify-between border-t border-line pb-0.5 pt-1.5">
-          <span className="text-caption pl-3 text-navy/70">Android with NFC</span>
+          <p className="text-caption pl-3 text-navy/70">
+            <span className="block">Signed, auto-updating</span>
+            <span className="block">Android with NFC</span>
+          </p>
           {!isSetup && (
             <Link
               href="/setup"

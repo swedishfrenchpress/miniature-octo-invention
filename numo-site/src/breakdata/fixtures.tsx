@@ -188,7 +188,7 @@ const MANY_FAQ: FaqItem[] = Array.from({ length: 24 }, (_, i) => ({
 const WORST_TILL_STEPS: SetupStep[] = [
   {
     title: "Install the app from Zapstore, GitHub or F-Droid and approve Android's install prompt",
-    body: `Get it from Zapstore, which keeps it updated, or download ${APK} from ${APK_URL}. Android asks whether to allow installs from this source the first time: tap Settings, switch on Allow from this source, go back, and tap Install. On Samsung phones the switch is under Biometrics and security, then Install unknown apps. On Xiaomi phones turn off MIUI optimisation first. Then open Numo and tap Get Started.`,
+    body: `Get it from Zapstore or download ${APK} from ${APK_URL}. Either way it's a signed release that updates automatically. Android asks whether to allow installs from this source the first time: tap Settings, switch on Allow from this source, go back, and tap Install. On Samsung phones the switch is under Biometrics and security, then Install unknown apps. On Xiaomi phones turn off MIUI optimisation first. Then open Numo and tap Get Started.`,
     image: "/setup/01-welcome.png",
     alt: "Numo welcome screen with the Get Started button",
   },

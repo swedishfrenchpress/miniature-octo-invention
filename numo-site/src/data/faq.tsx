@@ -87,6 +87,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "play-store",
     q: "Can I download Numo on the Google Play Store?",
-    a: "Not yet, it’s coming soon. Until then, install from GitHub releases or Zapstore.",
+    a: "Not yet, it’s coming soon. Until then, install from GitHub releases or Zapstore. Both are signed releases, and both update automatically.",
   },
 ];

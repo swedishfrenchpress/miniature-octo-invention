@@ -34,10 +34,10 @@ const tillSteps: SetupStep[] = [
     title: "Install the app",
     body: (
       <>
-        Get it from <ExternalLink href={ZAPSTORE_URL}>Zapstore</ExternalLink>, which keeps it
-        updated, or download the APK from{" "}
-        <ExternalLink href={DOWNLOAD_APK_URL}>GitHub</ExternalLink>. Approve Android&rsquo;s install
-        prompt, then tap Get Started.
+        Get it from <ExternalLink href={ZAPSTORE_URL}>Zapstore</ExternalLink> or download the APK
+        from <ExternalLink href={DOWNLOAD_APK_URL}>GitHub</ExternalLink>. Either way it&rsquo;s a
+        signed release that updates automatically. Approve Android&rsquo;s install prompt, then tap
+        Get Started.
       </>
     ),
     image: "/setup/01-welcome.png",
