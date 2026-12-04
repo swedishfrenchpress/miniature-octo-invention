@@ -114,17 +114,32 @@ export function checkWalletIcons(wallets: { name: string; image: string }[]) {
   report("src/components/home/Wallets.tsx", problems);
 }
 
+/** The entries of a list that appear more than once, by the given key. */
+function repeated<T>(items: readonly T[], key: (item: T) => string) {
+  const seen = new Set<string>();
+  const twice = new Set<string>();
+  for (const item of items) (seen.has(key(item)) ? twice : seen).add(key(item));
+  return [...twice];
+}
+
 /** Wallet groups: a group with no wallets is left off the page. */
-export function checkWalletGroups(groups: { title: string; wallets: unknown[] }[]) {
+export function checkWalletGroups(groups: { title: string; wallets: { name: string }[] }[]) {
   const problems = groups
     .filter((group) => group.wallets.length === 0)
     .map((group) => `the "${group.title}" group has no wallets, so the page leaves it out`);
+  for (const group of groups) {
+    for (const name of repeated(group.wallets, (wallet) => wallet.name)) {
+      problems.push(`"${name}" is listed twice in the "${group.title}" group, so it shows two tiles`);
+    }
+  }
   report("src/components/home/Wallets.tsx", problems);
 }
 
 /** The FAQ: with no questions the section and its nav and footer links are left out. */
-export function checkFaq(items: unknown[]) {
-  report("src/data/faq.tsx", items.length === 0 ? ["the FAQ has no questions, so the page leaves the section out"] : []);
+export function checkFaq(items: { id: string }[]) {
+  const problems = items.length === 0 ? ["the FAQ has no questions, so the page leaves the section out"] : [];
+  for (const id of repeated(items, (item) => item.id)) problems.push(`two questions have the id "${id}"`);
+  report("src/data/faq.tsx", problems);
 }
 
 /** One part of a guide: every screenshot must exist and be the shape of its frame. */
@@ -136,6 +151,9 @@ export function checkGuide(
 ) {
   const problems: string[] = [];
   if (steps.length === 0) problems.push(`"${heading}" has no steps, so the page leaves the whole part out`);
+  for (const title of repeated(steps, (step) => step.title)) {
+    problems.push(`"${heading}" has two steps titled "${title}"`);
+  }
   const size = SCREEN_SIZE[screen];
   for (const step of steps) {
     const where = `"${heading}", step "${step.title}"`;

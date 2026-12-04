@@ -6,8 +6,8 @@ a different phone, a step added before its picture exists.
 
 ## How to use it
 
-Run `npm run dev` and open any page. A small grey switch sits at the bottom of
-the window:
+Run `npm run dev` and open any page, the 404 page included. A small grey switch
+sits at the bottom of the window:
 
 | State | What it shows |
 | --- | --- |
@@ -20,6 +20,10 @@ the window:
 
 The choice is kept in a cookie, so it holds from page to page and across reloads.
 Switch back to Demo data when you are done.
+
+Flip through the states at a phone's width, then again with the browser's text
+size at 200% and in a 195px window (a phone whose browser zooms for a large
+system font). Most of what this switch has caught only showed in those two.
 
 ## Rules
 

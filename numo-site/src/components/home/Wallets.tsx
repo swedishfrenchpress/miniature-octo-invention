@@ -42,6 +42,16 @@ export const WALLET_GROUPS: WalletGroupData[] = [
 checkWalletIcons([...NFC_WALLETS, ...LIGHTNING_WALLETS]);
 checkWalletGroups(WALLET_GROUPS);
 
+/** A wallet's name with a place to break between the words of a run-together
+ *  name ("LightningTipBot", "BitBanana") and after a dot ("nutstash.app"), so a
+ *  name too long for its tile breaks there instead of a letter from its end.
+ *  Only between parts of three letters or more, so "eNuts" stays whole. */
+function breakable(name: string) {
+  return name.split(/(?<=[a-z]{3}\.?)(?=[A-Z][a-z]{2})|(?<=[a-z]{3}\.)(?=[a-z]{2})/).flatMap((part, i) =>
+    i === 0 ? [part] : [<wbr key={i} />, part],
+  );
+}
+
 /** The first letter of a wallet's name, for a tile whose icon file is missing. */
 const initial = (name: string) =>
   ([...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(name)][0]?.segment ?? "").toUpperCase();
@@ -83,12 +93,16 @@ function WalletGroup({ title, detail, wallets, nfc }: WalletGroupData) {
           waits for room when text is enlarged. */}
       <div className="@container">
         <ul className="grid grid-cols-1 gap-2.5 min-[23.4375rem]:grid-cols-2 sm:gap-3 @min-[40rem]:grid-cols-3">
-          {wallets.map((wallet) => (
+          {/* The position is part of the key, so a wallet listed twice by
+              mistake still draws as two tiles. */}
+          {wallets.map((wallet, i) => (
             <li
-              key={wallet.name}
+              key={`${i}-${wallet.name}`}
               className="flex items-center gap-2.5 rounded-[14px] border border-line bg-surface px-3 py-2.5 sm:gap-3 sm:px-3.5"
             >
-              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[10px] bg-surface after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-navy/10 after:content-['']">
+              {/* 40px whatever the text size: an icon is a picture, and in rem
+                  it doubled with enlarged text and left the name too little room. */}
+              <span className="relative h-[40px] w-[40px] shrink-0 overflow-hidden rounded-[10px] bg-surface after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-navy/10 after:content-['']">
                 {/* A missing icon file shows the wallet's first letter, not a
                     broken image or an empty box. The build warns about the file.
                     The hairline is drawn over the icon, not under it: an icon on
@@ -111,7 +125,9 @@ function WalletGroup({ title, detail, wallets, nfc }: WalletGroupData) {
                   </span>
                 )}
               </span>
-              <span className="min-w-0 text-sm font-medium leading-tight text-navy">{wallet.name}</span>
+              <span className="min-w-0 text-sm font-medium leading-tight text-navy">
+                {breakable(wallet.name)}
+              </span>
             </li>
           ))}
         </ul>
@@ -140,8 +156,8 @@ export function Wallets({ groups = WALLET_GROUPS }: { groups?: WalletGroupData[]
         </p>
 
         <div className="mt-block">
-          {shown.map((group) => (
-            <WalletGroup key={group.title} {...group} />
+          {shown.map((group, i) => (
+            <WalletGroup key={`${i}-${group.title}`} {...group} />
           ))}
         </div>
       </div>

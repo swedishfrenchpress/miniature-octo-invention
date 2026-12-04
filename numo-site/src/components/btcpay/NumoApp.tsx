@@ -23,6 +23,10 @@ export type NumoAppState = {
   amount: string;
   /** Sats equivalent, e.g. "28,193 sat". */
   sats: string;
+  /** The sale the Pay and Received screens are about. Kept apart from the
+   *  keypad's amount so those screens still show it while they slide away and
+   *  the till clears to $0.00 underneath. */
+  sale: { amount: string; sats: string };
   /** Which control is under the finger: a keypad label, "charge" or "close". */
   pressed: string | null;
   /** Charge has been tapped and the invoice is being created. */
@@ -171,8 +175,8 @@ export function NumoApp({ state, still = false }: { state: NumoAppState; still?:
           </span>
         </div>
         <div className={styles.payLabel}>Pay</div>
-        <div className={styles.payAmount}>{state.amount}</div>
-        <div className={styles.payConverted}>{state.sats}</div>
+        <div className={styles.payAmount}>{state.sale.amount}</div>
+        <div className={styles.payConverted}>{state.sale.sats}</div>
         <div className={styles.qrCard}>
           <Spinner shown={!state.qrReady} size={48} />
           {/* Decorative here; the stage carries the description. */}
@@ -217,7 +221,7 @@ export function NumoApp({ state, still = false }: { state: NumoAppState; still?:
           </span>
         </div>
         <div className={styles.receivedBody}>
-          <div className={styles.receivedAmount}>{state.amount} received.</div>
+          <div className={styles.receivedAmount}>{state.sale.amount} received.</div>
           <div className={styles.check}>
             <Symbol name="check" />
           </div>

@@ -32,9 +32,14 @@ export const BUTTON_SIZE: Record<ButtonSize, string> = {
   // (a long translated label on a phone with enlarged text); then it wraps,
   // balanced, and the pill grows taller. So each size is a minimum height plus
   // the padding that gives exactly that height on one line, never a fixed one.
-  sm: "min-h-9 py-2 px-4 text-sm after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']",
-  md: "min-h-11 py-2.5 px-6 text-[0.9375rem]",
-  lg: "min-h-12 py-3 px-7 text-[0.9375rem]",
+  //
+  // The side padding also gives way in a narrow window with enlarged text, where
+  // the round ends would otherwise squeeze one word onto two lines ("Downloa / d"):
+  // it never takes more than about a tenth of the window a side. From 320px at
+  // the usual text size the cap is never reached.
+  sm: "min-h-9 py-2 px-[min(1rem,5.1vw)] text-sm after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']",
+  md: "min-h-11 py-2.5 px-[min(1.5rem,7.7vw)] text-[0.9375rem]",
+  lg: "min-h-12 py-3 px-[min(1.75rem,9vw)] text-[0.9375rem]",
 };
 
 /* Hover (and, under a finger, press) never fades a button. A filled button's

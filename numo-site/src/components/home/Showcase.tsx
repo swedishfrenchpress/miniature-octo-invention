@@ -5,7 +5,10 @@ import { Reveal } from "@/components/Reveal";
 
 /** One tinted stage so hardware renders, the slashed fee graphic,
  *  and payout notifications share the same architectural frame and visual gravity.
- *  `padding` replaces the default margin rather than adding to it. */
+ *  `padding` replaces the default margin rather than adding to it.
+ *
+ *  The stage is a size container, so a drawing inside it (see `DRAWING`) can be
+ *  sized from the stage's own width, the way a picture is. */
 function Stage({
   children,
   padding = "p-6 sm:p-8 lg:p-10",
@@ -15,7 +18,7 @@ function Stage({
 }) {
   return (
     <div
-      className={`relative flex aspect-[5/4] w-full items-center justify-center overflow-hidden rounded-frame bg-sunken ${padding}`}
+      className={`@container relative flex aspect-[5/4] w-full items-center justify-center overflow-hidden rounded-frame bg-sunken ${padding}`}
     >
       {children}
     </div>
@@ -61,10 +64,18 @@ function Render({ src, alt, width, height }: { src: string; alt: string; width: 
   );
 }
 
+/** The type size the fee and payout drawings are built on. Everything in them is
+ *  in `em`, so the whole drawing scales from this one size, like a picture of a
+ *  screen: 16px wherever the stage has room for that (any phone from 320px at
+ *  the usual text size), and smaller once it does not. Without the cap, enlarged
+ *  text or a zoomed narrow window made the drawing wider than its column, and
+ *  the row's heading and paragraph ran off the side of the window with it. */
+const DRAWING = "text-[length:min(1rem,7.2cqi)]";
+
 function AppIcon({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <span
-      className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[12px] ${className}`}
+      className={`flex size-[2.75em] shrink-0 items-center justify-center overflow-hidden rounded-[0.75em] ${className}`}
     >
       {children}
     </span>
@@ -95,7 +106,7 @@ const NOTIFICATIONS = [
     icon: (
       <AppIcon className="bg-[#635BFF]">
         <span
-          className="block h-5 w-5 bg-white"
+          className="block size-[1.25em] bg-white"
           style={{
             mask: "url(/logos/stripe-mark.svg) center / contain no-repeat",
             WebkitMask: "url(/logos/stripe-mark.svg) center / contain no-repeat",
@@ -111,29 +122,29 @@ const NOTIFICATIONS = [
 function PayoutNotifications() {
   return (
     <Stage>
-      <div className="w-full max-w-[420px]">
+      <div className={`w-full max-w-[26.25em] ${DRAWING}`}>
         <ul
           aria-label="Example notifications as payments land in a Lightning wallet and in Stripe"
-          className="flex flex-col gap-3.5"
+          className="flex flex-col gap-[0.875em]"
         >
           {/* They land one after the other once the row is in, like two
               payments arriving: the first as the tile settles, the second a beat later. */}
           {NOTIFICATIONS.map((n, index) => (
             <li
               key={n.app}
-              className={`reveal-drop flex items-center gap-4 rounded-[18px] bg-surface px-4 py-4 ${
+              className={`reveal-drop flex items-center gap-[1em] rounded-[1.125em] bg-surface p-[1em] ${
                 index === 0 ? "[--reveal-delay:300ms]" : "[--reveal-delay:650ms]"
               }`}
             >
               {n.icon}
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[0.9375rem] font-semibold leading-tight text-navy">
+              <div className="flex min-w-0 flex-1 flex-col gap-[0.25em]">
+                <div className="flex items-center justify-between gap-[0.75em]">
+                  <span className="text-[0.9375em] font-semibold leading-tight text-navy">
                     {n.app}
                   </span>
-                  <span className="text-caption leading-tight text-navy/65">{n.when}</span>
+                  <span className="text-[0.8125em] leading-[1.45] text-navy/65">{n.when}</span>
                 </div>
-                <p className="mt-1 text-[0.9375rem] leading-snug text-navy/80">{n.text}</p>
+                <p className="text-[0.9375em] leading-snug text-navy/80">{n.text}</p>
               </div>
             </li>
           ))}
@@ -149,26 +160,31 @@ function PayoutNotifications() {
 function FeeStage() {
   return (
     <Stage>
-      <div className="flex w-full max-w-[420px] flex-col items-center gap-6 text-center" aria-hidden="true">
-        {/* Slashed legacy card fee */}
-        <div className="relative inline-flex items-baseline gap-2.5 px-3 py-1">
-          <span className="fee-old-value tabular text-[clamp(2.25rem,4.6vw,3.75rem)] font-medium leading-none tracking-[-0.03em] text-navy">
+      <div
+        className={`flex w-full max-w-[26.25em] flex-col items-center gap-[1.5em] text-center ${DRAWING}`}
+        aria-hidden="true"
+      >
+        {/* Slashed legacy card fee, on one line so the strike crosses all of it.
+            It grows with the window from 36px to 60px, and is never set larger
+            than its stage can hold (17cqi). */}
+        <div className="relative inline-flex items-baseline px-[0.75em] py-[0.25em]">
+          <span className="fee-old-value tabular whitespace-nowrap text-[length:min(clamp(2.25em,4.6vw,3.75em),17cqi)] font-medium leading-none tracking-[-0.03em] text-navy">
             2.9% + 30¢
           </span>
-          <span className="fee-strike-line pointer-events-none absolute inset-x-0 top-1/2 h-[4px] -translate-y-1/2 -rotate-[3deg] rounded-full bg-slash" />
+          <span className="fee-strike-line pointer-events-none absolute inset-x-0 top-1/2 h-[0.25em] -translate-y-1/2 -rotate-[3deg] rounded-full bg-slash" />
         </div>
 
         {/* Numo's fee, on the same white card as the payout notifications in the
             next row: app icon, two lines, and the figure where their timestamp sits. */}
-        <div className="fee-zero-badge flex w-full items-center gap-4 rounded-[18px] bg-surface px-4 py-4 text-left">
+        <div className="fee-zero-badge flex w-full items-center gap-[1em] rounded-[1.125em] bg-surface p-[1em] text-left">
           <AppIcon>
             <LogoMark className="h-full w-full" />
           </AppIcon>
-          <div className="min-w-0 flex-1">
-            <div className="text-[0.9375rem] font-semibold leading-tight text-navy">Numo fee</div>
-            <p className="mt-1 text-[0.9375rem] leading-snug text-navy/80">On Bitcoin sales</p>
+          <div className="flex min-w-0 flex-1 flex-col gap-[0.25em]">
+            <div className="text-[0.9375em] font-semibold leading-tight text-navy">Numo fee</div>
+            <p className="text-[0.9375em] leading-snug text-navy/80">On Bitcoin sales</p>
           </div>
-          <div className="tabular text-[2.5rem] font-semibold leading-none tracking-[-0.03em] text-navy">
+          <div className="tabular whitespace-nowrap text-[2.5em] font-semibold leading-none tracking-[-0.03em] text-navy">
             0%
           </div>
         </div>
@@ -206,10 +222,12 @@ function Row({
 }) {
   return (
     <Reveal
-      className={`grid items-center gap-8 md:gap-12 lg:gap-20 ${
+      // minmax(0, …): a column takes its share and no more, so nothing inside it
+      // can widen the row past the window.
+      className={`grid grid-cols-[minmax(0,1fr)] items-center gap-8 md:gap-12 lg:gap-20 ${
         flip
-          ? "md:grid-cols-[1fr_1.15fr] xl:grid-cols-[1fr_1.3fr]"
-          : "md:grid-cols-[1.15fr_1fr] xl:grid-cols-[1.3fr_1fr]"
+          ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"
+          : "md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
       }`}
     >
       <div className={`reveal-part ${flip ? "md:order-2" : ""}`}>{visual}</div>

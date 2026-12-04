@@ -135,7 +135,12 @@ export function SiteFooter({ hiddenAnchors = [] }: { hiddenAnchors?: string[] })
   const ask = isSetup ? SETUP_ASK : HOME_ASK;
 
   return (
-    <footer id="get-started" className="section-anchor bg-paper p-2 md:p-3">
+    // The panel's margin grows to clear the home indicator where the page runs
+    // under it (a phone on its side, or the site added to the home screen).
+    <footer
+      id="get-started"
+      className="section-anchor bg-paper p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-3 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+    >
       <div className="overflow-hidden rounded-frame bg-navy text-white">
         <div className="shell pt-16 md:pt-24">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">

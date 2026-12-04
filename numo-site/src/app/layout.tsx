@@ -1,38 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Text } from "next/font/google";
-import localFont from "next/font/local";
+import { preload } from "react-dom";
 import { Analytics } from "@vercel/analytics/next";
 import { SHARE_IMAGE } from "@/lib/shareImage";
 import "./globals.css";
 
-// Body & UI typeface. Only the three weights used by the scale are loaded. The
-// variable is named for its role, so changing the face never renames it.
-const bodyFont = Red_Hat_Text({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-// Header display typeface (GC Protage), self-hosted locally. Only the two weights
-// the type scale uses are declared; Regular and Bold stay in src/fonts unshipped.
-// They ship as WOFF2, converted losslessly from the TTF masters beside them (a
-// third of the size, and both are preloaded on every page). Disable automatic
-// Arial fallback so missing demo glyphs fall back to the body face.
-const protage = localFont({
-  variable: "--font-protage",
-  display: "swap",
-  adjustFontFallback: false,
-  fallback: ["var(--font-body)", "system-ui", "sans-serif"],
-  src: [
-    { path: "../fonts/GCProtage-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/GCProtage-SemiBold.woff2", weight: "600", style: "normal" },
-  ],
-});
-
 /** The page runs edge to edge on notched phones (the `shell` gutter clears the
- *  notch), and mobile browser chrome takes the Paper ground. */
+ *  notch). The browser's bar takes the colour at the top of the page: Paper
+ *  here, the hero's ink on the home page (its own `viewport`), and the nav keeps
+ *  it in step as the bar turns from one to the other (Navigation.tsx).
+ *
+ *  The site is light only. `only light` keeps a browser's forced dark mode
+ *  (Chrome's darken-websites setting, Samsung Internet's dark mode) from
+ *  inverting the ink and mint. */
 export const viewport: Viewport = {
   themeColor: "#FFFFFF",
+  colorScheme: "only light",
   viewportFit: "cover",
 };
 
@@ -83,9 +65,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Both faces are declared by hand in globals.css (Fonts), so their files are
+  // preloaded here, on every page. Red Hat Text's latin-ext file loads only for
+  // a page with a character in its range.
+  for (const file of ["gc-protage-medium-v1", "gc-protage-semibold-v1", "red-hat-text-latin-v1"]) {
+    preload(`/fonts/${file}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "" });
+  }
+
   return (
     <html lang="en">
-      <body className={`${bodyFont.variable} ${protage.variable} antialiased font-sans`}>
+      <body className="antialiased font-sans">
         <link rel="manifest" href="/favicon/site.webmanifest" />
         {children}
         <Analytics />

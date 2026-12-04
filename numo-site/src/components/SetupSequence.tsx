@@ -161,6 +161,8 @@ export function SetupSequence({
   heading: string;
   headingId: string;
   intro?: ReactNode;
+  /** Keyed by position, not title: a step whose title repeats another's by
+   *  mistake still draws as its own step. */
   steps: readonly SetupStep[];
   /** What the steps' `image` screenshots are of. */
   screen?: ScreenKind;
@@ -210,7 +212,7 @@ export function SetupSequence({
         <ol className="mt-block grid gap-x-16 gap-y-14 md:grid-cols-2 md:gap-y-16">
           {steps.map((step, index) => (
             <li
-              key={step.title}
+              key={index}
               className="grid grid-cols-[2.25rem_minmax(0,1fr)] content-start lg:grid-cols-[3rem_minmax(0,1fr)]"
             >
               <span aria-hidden="true" className="text-title tabular text-navy/55">
@@ -233,7 +235,7 @@ export function SetupSequence({
         <ol className="mt-block">
           {steps.map((step, index) => (
             <li
-              key={step.title}
+              key={index}
               className="grid grid-cols-[2.25rem_minmax(0,1fr)] content-start pb-14 last:pb-0 md:pb-(--block-space) md:last:pb-0 lg:grid-cols-[3rem_minmax(0,1fr)]"
             >
               <span aria-hidden="true" className="text-title tabular text-navy/55">
@@ -275,7 +277,7 @@ export function SetupSequence({
         <ol className="mt-block">
           {steps.map((step, index) => (
             <li
-              key={step.title}
+              key={index}
               ref={(el) => {
                 items.current[index] = el;
               }}
@@ -321,7 +323,7 @@ export function SetupSequence({
             (step, index) =>
               step.image && (
                 <Screen
-                  key={step.title}
+                  key={index}
                   image={step.image}
                   alt={step.alt}
                   outline={step.outline}

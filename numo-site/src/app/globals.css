@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 :root {
+  /* Type stacks (faces under Fonts, below): the heading face and its matched
+     fallbacks, which headings follow with --font-glyphs for the marks the demo
+     cut lacks; the body face and its matched fallbacks; and the body face at its
+     native size for those marks. */
+  --font-protage: "GC Protage", "GC Protage Fallback", "GC Protage Fallback Roboto";
+  --font-body: "Red Hat Text", "Red Hat Text Fallback", "Red Hat Text Fallback Roboto", system-ui, sans-serif;
+  --font-glyphs: "Red Hat Text Glyphs", "Red Hat Text Glyphs Fallback", "Red Hat Text Glyphs Fallback Roboto", system-ui, sans-serif;
+
   /* Ink: primary typography, primary controls on light, and the closing footer ground. */
   --navy: #0A2540;
   --navy-light: #1a3a5c; /* primary button hover */
@@ -91,7 +99,7 @@
   --radius-card: 16px;
   --radius-frame: 24px;
   --font-sans: var(--font-body);
-  --font-display: var(--font-protage), var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-protage), var(--font-glyphs), system-ui, sans-serif;
   /* A colour or opacity change with no curve of its own uses `ease`, the same
      curve the buttons name. So a link, the nav bar and the button inside it all
      change colour in step. Movement always names one of the three curves above. */
@@ -193,6 +201,10 @@
 
 html {
   caret-color: var(--navy);
+  /* No grey or blue flash over a tapped link or button (iOS Safari, Android
+     Chrome). Every control answers the press itself: the `hover:` variant above
+     also applies while a finger is down, and buttons shrink on `active:`. */
+  -webkit-tap-highlight-color: transparent;
   /* With the clip on body below, this is what keeps the page exactly as wide as
      the window. If the root were left to scroll sideways, one thing too wide
      anywhere on a page would make a phone widen the whole page to fit it, and
@@ -240,15 +252,269 @@ summary,
   }
 }
 
+/* ===== Fonts =====
+   Both faces are self-hosted from public/fonts and declared here by hand, and
+   their files are preloaded in layout.tsx, on every page the 404 included
+   (next/font left its preloads off the 404, and wrote the size it needed into
+   no face). File names carry a version, so a changed file gets a new name.
+
+   Each face has a fallback measured to take the same room, so when the font
+   arrives the letters change but no line breaks differently and nothing on
+   the page moves. The fallbacks are Arial, or on Android, which has no Arial,
+   Roboto. Their numbers were measured on the site's own text in Chrome; change
+   a font file and measure them again, because guessed numbers move the jump
+   rather than remove it. */
+
+/* GC Protage, the heading face: the demo cut, Medium and SemiBold. */
+
+@font-face {
+  font-family: "GC Protage";
+  src: url("/fonts/gc-protage-medium-v1.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GC Protage";
+  src: url("/fonts/gc-protage-semibold-v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Its fallback covers only the letters the demo cut has, so a digit or mark a
+   heading takes from Red Hat Text (--font-glyphs) still comes from there. GC
+   Protage sets heading copy at 1.082 and 1.093 times Arial's width at 500 and
+   600 (1.088 and 1.099 times Roboto's); its ascent is 0.92 and descent 0.34. */
+
+@font-face {
+  font-family: "GC Protage Fallback";
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
+  font-weight: 500;
+  size-adjust: 108.22%;
+  ascent-override: 85.01%;
+  descent-override: 31.42%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+002C, U+002E, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: "GC Protage Fallback";
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
+  font-weight: 600;
+  size-adjust: 109.31%;
+  ascent-override: 84.17%;
+  descent-override: 31.1%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+002C, U+002E, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: "GC Protage Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular"), local("Roboto Regular");
+  font-weight: 500;
+  size-adjust: 108.79%;
+  ascent-override: 84.57%;
+  descent-override: 31.25%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+002C, U+002E, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: "GC Protage Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular"), local("Roboto Regular");
+  font-weight: 600;
+  size-adjust: 109.89%;
+  ascent-override: 83.72%;
+  descent-override: 30.94%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+002C, U+002E, U+0041-005A, U+0061-007A;
+}
+
+/* Red Hat Text, the body and UI face: the latin and latin-ext files Google
+   serves, each one variable file holding every weight. Only latin is preloaded;
+   latin-ext loads for a page with a character in its range.
+
+   Its lowercase is short, 0.488 of the size, so body text draws it larger, to a
+   0.534 x-height, the size the type scale was set for (Sora's x-height, the face
+   it replaced). Layout in em is unchanged. The x-height grows with the weight,
+   so each weight is scaled on its own: 109.426% at 400, 107.909% at 500 and
+   105.821% at 600, exactly what `font-size-adjust: 0.534` on body gave each
+   weight before. That property had to go: it re-scales whatever face is
+   showing to the same x-height, which cancels a fallback's own size-adjust, so
+   no fallback could be matched and every page jumped when the font arrived. */
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/fonts/red-hat-text-latin-v1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 109.426%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/fonts/red-hat-text-latin-v1.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 107.909%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/fonts/red-hat-text-latin-v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 105.821%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/fonts/red-hat-text-latin-ext-v1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 109.426%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/fonts/red-hat-text-latin-ext-v1.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 107.909%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/fonts/red-hat-text-latin-ext-v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 105.821%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* The same files at their native size, for the marks a heading takes from Red
+   Hat Text because GC Protage's demo cut lacks them (digits, ? and -, the
+   apostrophe). Headings keep GC Protage at its own size, and these beside it. */
+
+@font-face {
+  font-family: "Red Hat Text Glyphs";
+  src: url("/fonts/red-hat-text-latin-v1.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Red Hat Text Glyphs";
+  src: url("/fonts/red-hat-text-latin-ext-v1.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Red Hat Text sets the text at each weight at 0.994, 1.015 and 1.056 times
+   Arial's width (400, 500, 600; 1.000, 1.029 and 1.063 times Roboto's), measured
+   on the text the site sets at that weight; each fallback is that, times the
+   weight's scale above. Its ascent is 1.018 and descent 0.305. */
+
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
+  font-weight: 400;
+  size-adjust: 108.78%;
+  ascent-override: 102.4%;
+  descent-override: 30.68%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
+  font-weight: 500;
+  size-adjust: 109.47%;
+  ascent-override: 100.35%;
+  descent-override: 30.06%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Red Hat Text Fallback";
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
+  font-weight: 600;
+  size-adjust: 111.75%;
+  ascent-override: 96.4%;
+  descent-override: 28.88%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Red Hat Text Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular"), local("Roboto Regular");
+  font-weight: 400;
+  size-adjust: 109.47%;
+  ascent-override: 101.76%;
+  descent-override: 30.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Red Hat Text Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular"), local("Roboto Regular");
+  font-weight: 500;
+  size-adjust: 111.06%;
+  ascent-override: 98.91%;
+  descent-override: 29.63%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Red Hat Text Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular"), local("Roboto Regular");
+  font-weight: 600;
+  size-adjust: 112.44%;
+  ascent-override: 95.81%;
+  descent-override: 28.71%;
+  line-gap-override: 0%;
+}
+
+/* The native-size marks in headings (which are 500). */
+
+@font-face {
+  font-family: "Red Hat Text Glyphs Fallback";
+  src: local("Arial"), local("ArialMT"), local("Arimo"), local("Liberation Sans");
+  size-adjust: 101.45%;
+  ascent-override: 100.35%;
+  descent-override: 30.06%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Red Hat Text Glyphs Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular"), local("Roboto Regular");
+  size-adjust: 102.92%;
+  ascent-override: 98.91%;
+  descent-override: 29.63%;
+  line-gap-override: 0%;
+}
+
 body {
   background: var(--paper);
   color: var(--navy);
-  /* Red Hat Text's lowercase is short, 0.488 of the size. It is drawn larger, to
-     a 0.534 x-height, so a 16px paragraph reads at the size the type scale was
-     set for (Sora's x-height, the face it replaced). Layout in em is unchanged.
-     The GC Protage headings opt out in their own styles, and so do the depicted
-     app and BTCPay screens, which keep their native pixel sizes. */
-  font-size-adjust: 0.534;
   /* Clip, not hidden: clipping does not make body a scroll box, so the pinned
      screens in the guides still stick to the window. */
   overflow-x: clip;
@@ -281,9 +547,9 @@ body {
 }
 
 /* Type scale. GC Protage for display and section headings (falling back per-glyph
-   to Red Hat Text for characters absent from demo font files); Red Hat Text for
-   body and UI. Every heading style sets font-size-adjust back to none: the x-height
-   matching on body below is for Red Hat Text, and GC Protage keeps its own size.
+   to Red Hat Text at its native size, --font-glyphs, for characters absent from
+   the demo font files); Red Hat Text for body and UI, drawn larger to the
+   x-height the scale was set for (see Fonts, above).
 
    GC Protage is drawn with very tight sidebearings (about 0.04em beside a stem,
    0.02em beside a diagonal), so this scale is never tracked negative: at -0.025em pairs
@@ -291,12 +557,14 @@ body {
    stays slightly positive and opens as the size drops, and line height leaves
    room for the face's tall x-height (0.55em) between lines. */
 .text-display {
-  font-family: var(--font-protage), var(--font-body), system-ui, sans-serif;
-  font-size-adjust: none;
+  font-family: var(--font-protage), var(--font-glyphs), system-ui, sans-serif;
   /* Phones scale with the viewport so the longest headline line (8.8em) still fits
      inside the gutters at 360px; 2.625rem holds through tablets; 6.2vw takes over
-     from 680px up to the 5.25rem ceiling. */
-  font-size: clamp(1.875rem, max(min(9.8vw, 2.625rem), 6.2vw), 5.25rem);
+     from 680px up to the 5.25rem ceiling. The 1.875rem floor is itself held to
+     13vw, so in a narrow window with enlarged text (or a phone's browser zoomed
+     to 200%) a word as long as "customers" still fits whole; from 231px at the
+     usual text size the hold is never reached. */
+  font-size: clamp(min(1.875rem, 13vw), max(min(9.8vw, 2.625rem), 6.2vw), 5.25rem);
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.1;
@@ -313,9 +581,10 @@ body {
    headline clear of the nav in a short laptop window and on a phone held
    sideways. */
 .text-hero {
-  font-family: var(--font-protage), var(--font-body), system-ui, sans-serif;
-  font-size-adjust: none;
-  font-size: min(calc((100vw - 2 * var(--gutter)) / 9), 8rem);
+  font-family: var(--font-protage), var(--font-glyphs), system-ui, sans-serif;
+  /* Never smaller than a display headline: with enlarged text the gutters grow
+     and the width rule alone would shrink the headline below its own intro. */
+  font-size: max(min(calc((100vw - 2 * var(--gutter)) / 9), 8rem), min(1.875rem, 13vw));
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.1;
@@ -335,9 +604,9 @@ body {
 }
 
 .text-h2 {
-  font-family: var(--font-protage), var(--font-body), system-ui, sans-serif;
-  font-size-adjust: none;
-  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  font-family: var(--font-protage), var(--font-glyphs), system-ui, sans-serif;
+  /* The floor is held to 13vw for the reason given under text-display. */
+  font-size: clamp(min(1.875rem, 13vw), 4vw, 3.25rem);
   font-weight: 500;
   letter-spacing: 0.015em;
   line-height: 1.14;
@@ -346,9 +615,11 @@ body {
 
 /* Step titles, release titles, wallet group headers. */
 .text-title {
-  font-family: var(--font-protage), var(--font-body), system-ui, sans-serif;
-  font-size-adjust: none;
-  font-size: 1.5rem;
+  font-family: var(--font-protage), var(--font-glyphs), system-ui, sans-serif;
+  /* Held to 9.5vw so a long word ("Withdrawals", 5.9em) fits a guide's step
+     column in a narrow window with enlarged text; from 253px at the usual text
+     size it is 1.5rem. */
+  font-size: min(1.5rem, 9.5vw);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.28;
@@ -356,9 +627,9 @@ body {
 }
 
 .text-h3 {
-  font-family: var(--font-protage), var(--font-body), system-ui, sans-serif;
-  font-size-adjust: none;
-  font-size: 1.25rem;
+  font-family: var(--font-protage), var(--font-glyphs), system-ui, sans-serif;
+  /* Held to 9vw, as text-title is; from 222px at the usual size it is 1.25rem. */
+  font-size: min(1.25rem, 9vw);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.35;
@@ -526,6 +797,45 @@ body {
   .partner-dock-left,
   .partner-dock-right {
     animation: none;
+  }
+}
+
+/* ===== FAQ answers =====
+   An answer opens by its height and fades in as it goes, on the phone menu's
+   300ms and curve, so the questions below it slide down instead of jumping. It
+   closes quicker, in 200ms: the visitor is done with it. Opening one closes the
+   one that was open, and both move at once.
+
+   Each answer is a native <details>, so it opens without script, and its box is
+   the ::details-content part. A browser that cannot animate to `auto`
+   (interpolate-size is Chrome's for now) shows it at once and still fades it.
+   The clip cuts at the bottom only, where the answer grows, and leaves room on
+   the other sides for a link's focus ring on the first line. The global
+   reduced-motion block does not reach this part (`*` matches no pseudo-element),
+   so it is repeated here: the height is instant and only the fade is kept. */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+
+.faq-item::details-content {
+  block-size: 0;
+  opacity: 0;
+  clip-path: inset(-8px -8px 0 -8px);
+  transition:
+    block-size 200ms var(--ease-smooth),
+    opacity 200ms var(--ease-smooth),
+    content-visibility 200ms allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+  transition-duration: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition-property: opacity;
   }
 }
 

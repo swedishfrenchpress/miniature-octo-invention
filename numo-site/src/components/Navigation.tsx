@@ -262,6 +262,14 @@ export function Navigation({
    *  one to the other, everything in the bar changes colour over the same 200ms:
    *  the ground, the wordmark, the links, the rule between them and the button. */
   const onDark = isHome && !isScrolled && !isMenuOpen;
+
+  // The phone's browser bar (theme-color) takes the colour of the bar under it:
+  // the hero's ink while the nav sits over the hero, Paper once it turns white.
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", onDark ? "#06182B" : "#FFFFFF");
+  }, [onDark]);
   // No rule under the bar at rest, on any page. One appears only once content is
   // sliding beneath it, where it marks the edge of the bar.
   const showLine = !onDark && (isScrolled || isMenuOpen);
@@ -350,8 +358,17 @@ export function Navigation({
                 primary button owns the viewport; once scrolled, flip to solid navy.
                 Below 22.5rem (360px at the usual text size) there is no room for it
                 beside the menu button, and the menu carries both downloads, so it
-                steps aside. In rem, so it also steps aside when text is enlarged. */}
-            <div className={onDark ? "hidden md:block" : "hidden min-[22.5rem]:block"}>
+                steps aside. In rem, so it also steps aside when text is enlarged.
+                Below md it is not shown over the hero either; it fades in and out
+                with the bar's own 200ms change of colour instead of snapping while
+                the rest of the bar fades. It keeps its place while unseen, which
+                moves nothing: the logo holds the left end and the menu button the
+                right. */}
+            <div
+              className={`hidden transition-[opacity,visibility] duration-200 min-[22.5rem]:block ${
+                onDark ? "max-md:invisible max-md:opacity-0" : ""
+              }`}
+            >
               <DownloadMenu variant={onDark ? "ghost-inverse" : "primary"} size="md" align="right" />
             </div>
           </div>
@@ -388,12 +405,14 @@ export function Navigation({
       </div>
 
       {/* Mobile disclosure panel. It can be taller than a short window (a phone on
-          its side), so it scrolls inside the screen instead of running off it. */}
+          its side), so it scrolls inside the screen instead of running off it.
+          It opens in 300ms and closes in 200ms, the menu icon's time: once a
+          link is chosen, the menu gets out of the way. */}
       <div
         id="mobile-menu"
-        className={`grid bg-paper transition-[grid-template-rows,visibility] duration-300 ease-[var(--ease-smooth)] ${
+        className={`grid bg-paper transition-[grid-template-rows,visibility] ease-[var(--ease-smooth)] ${
           railFits ? "md:hidden" : ""
-        } ${isMenuOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
+        } ${isMenuOpen ? "visible grid-rows-[1fr] duration-300" : "invisible grid-rows-[0fr] duration-200"}`}
       >
         <div
           ref={panelRef}

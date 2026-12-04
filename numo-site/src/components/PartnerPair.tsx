@@ -13,7 +13,7 @@ const NAMES: Record<Partner, string> = {
  *  headline's first line and its right edge on the page's. Put the pair first
  *  in the markup, so it leads on a phone. */
 export const PARTNER_HEADER =
-  "shell header-y grid items-start gap-y-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-16";
+  "shell header-y grid grid-cols-[minmax(0,1fr)] items-start gap-y-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-16";
 
 /** Numo working with a partner, shown as two app-icon tiles of the same size:
  *  Numo's mint tile and the partner's own. The two tiles slide together once as
@@ -24,7 +24,9 @@ export const PARTNER_HEADER =
  *  icon size. BTCPay's mark stands on white with a hairline; Stripe's S on
  *  Stripe's own blurple. No "x", no rule, no wordmarks: the headline names them. */
 export function PartnerPair({ partner, className = "" }: { partner: Partner; className?: string }) {
-  const tile = "h-16 w-16 lg:h-[clamp(11rem,16.5vw,14.5rem)] lg:w-[clamp(11rem,16.5vw,14.5rem)]";
+  // At icon size the tiles are pictures, so 64px whatever the text size: in rem
+  // they doubled with enlarged text and pushed the header past a phone's edge.
+  const tile = "h-[64px] w-[64px] lg:h-[clamp(11rem,16.5vw,14.5rem)] lg:w-[clamp(11rem,16.5vw,14.5rem)]";
 
   return (
     <div

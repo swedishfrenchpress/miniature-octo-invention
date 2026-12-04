@@ -131,6 +131,8 @@ const WORST_WALLETS: WalletGroupData[] = [
       { name: "X", image: "/wallets/bey.png" },
       { name: "nutstash.app", image: "/wallets/cashume.png" },
       { name: "Machankura 8333", image: "/wallets/minibits.jpg" },
+      // Added again by someone who did not see it further up the list.
+      { name: "nutstash.app", image: "/wallets/cashume.png" },
     ],
   },
   {
@@ -160,6 +162,8 @@ const WORST_FAQ: FaqItem[] = [
     a: "Any Android phone with NFC works.",
   },
   { id: "fees", q: "Fees?", a: "None." },
+  // Copied from the entry above, question rewritten, id left as it was.
+  { id: "fees", q: "Are there monthly fees?", a: "No." },
   {
     id: "address",
     q: `Does Numo pay out to ${LN_ADDRESS}?`,
@@ -189,6 +193,8 @@ const WORST_TILL_STEPS: SetupStep[] = [
     alt: "Numo welcome screen with the Get Started button",
   },
   { title: "Go", body: "Tap it.", image: "/setup/02-wallet-choice.png", alt: "Numo Set Up Your Wallet screen" },
+  // A second step with the same short title.
+  { title: "Go", body: "Tap Continue again.", image: "/setup/04-ready.png", alt: "Numo Wallet Created screen" },
   {
     // The screenshot file was never added.
     title: "Pick a mint",

@@ -102,6 +102,7 @@ const OPENING: DemoState = {
     clock: clockLabel(OPENING_MINUTE),
     amount: usd(0),
     sats: satsLabel(0),
+    sale: { amount: usd(0), sats: satsLabel(0) },
     pressed: null,
     charging: false,
     qr: 1,
@@ -121,6 +122,7 @@ const POSTER: DemoState = {
     screen: "received",
     amount: usd(SALES[0].cents),
     sats: satsLabel(SALES[0].cents),
+    sale: { amount: usd(SALES[0].cents), sats: satsLabel(SALES[0].cents) },
     qrReady: true,
   },
   invoices: [FIRST_SALE_SETTLED, ...EARLIER_INVOICES].slice(0, MAX_ROWS),
@@ -283,7 +285,14 @@ export function BTCPayDemo() {
         }
 
         // Charge: Numo asks the store for an invoice.
-        await tap("charge", () => app({ charging: true, qr: sale.qr, qrReady: false }));
+        await tap("charge", () =>
+          app({
+            charging: true,
+            qr: sale.qr,
+            qrReady: false,
+            sale: { amount: usd(sale.cents), sats: satsLabel(sale.cents) },
+          }),
+        );
         await clock.wait(420);
         app({ screen: "pay" });
         touch({ shown: false });

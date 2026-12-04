@@ -114,7 +114,8 @@ export function DownloadMenu({
         id={popoverId}
         role="group"
         aria-label="Download options for Android"
-        className={`absolute z-50 w-[296px] max-w-[calc(100vw-2rem)] rounded-card bg-surface p-2 text-left text-navy ring-1 ring-navy/15 transition-[opacity,scale] duration-150 ease-[var(--ease-out-expo)] starting:scale-[0.97] starting:opacity-0 ${
+        // In rem, so the panel grows with enlarged text instead of squeezing it.
+        className={`absolute z-50 w-[18.5rem] max-w-[calc(100vw-2rem)] rounded-card bg-surface p-2 text-left text-navy ring-1 ring-navy/15 transition-[opacity,scale] duration-150 ease-[var(--ease-out-expo)] starting:scale-[0.97] starting:opacity-0 ${
           direction === "up" ? "bottom-full mb-2.5" : "top-full mt-2.5"
         } ${align === "right" ? "right-0" : "left-0"} ${ORIGIN[direction][align]}`}
       >
@@ -142,9 +143,11 @@ export function DownloadMenu({
           className="mt-0.5 flex min-h-11 items-start justify-between gap-3 rounded-[10px] px-3 py-2.5 transition-colors duration-150 hover:bg-sunken"
         >
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-navy">
+            {/* The badge never wraps inside its pill; without room beside the
+                name it moves under it. */}
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-navy">
               <span>Zapstore</span>
-              <span className="rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-semibold text-navy">
+              <span className="whitespace-nowrap rounded-full bg-mint-soft px-2 py-0.5 text-[11px] font-semibold text-navy">
                 Auto-updates
               </span>
             </div>
@@ -156,9 +159,11 @@ export function DownloadMenu({
         </a>
 
         {/* The guide link answers like the rows above it (the One Link Style
-            Rule): same tint under the pointer, no underline. */}
-        <div className="mt-2 flex items-center justify-between border-t border-line pb-0.5 pl-3 pt-1.5">
-          <span className="text-caption text-navy/70">Android with NFC</span>
+            Rule): same tint under the pointer, no underline. Without room for
+            both, it drops under the note; the note carries the row's inset, so
+            the link's label lines up with it either way. */}
+        <div className="mt-2 flex flex-wrap items-center justify-between border-t border-line pb-0.5 pt-1.5">
+          <span className="text-caption pl-3 text-navy/70">Android with NFC</span>
           {!isSetup && (
             <Link
               href="/setup"

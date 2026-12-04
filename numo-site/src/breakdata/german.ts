@@ -29,6 +29,10 @@ export const GERMAN: Record<string, string> = {
   "View BTCPay demo": "BTCPay-Demo ansehen",
   "What's new in Numo": "Was gibt es Neues bei Numo",
 
+  // Page not found
+  "Nothing at this address.": "Unter dieser Adresse gibt es nichts.",
+  "Home page": "Startseite",
+
   // Home
   "Bitcoin payments as easy as Apple Pay.": "Bitcoin-Zahlungen so einfach wie Apple Pay.",
   "Tap to take Bitcoin on any Android with NFC.": "Tippen Sie, um Bitcoin auf jedem Android-Gerät mit NFC anzunehmen.",

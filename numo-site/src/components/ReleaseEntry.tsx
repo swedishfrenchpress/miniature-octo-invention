@@ -26,11 +26,14 @@ export function versionTag(version: string) {
 const UNBROKEN_MAX = 16;
 
 /** Keeps a hyphenated word such as "in-app" on one line. A heading may wrap
- *  between words, never at a hyphen, and the body face has no non-breaking hyphen. */
+ *  between words, never at a hyphen, and the body face has no non-breaking hyphen.
+ *  An inline block, not `nowrap`: it moves to the next line whole, and breaks at
+ *  its hyphen only when a whole line is too short for it (enlarged text on a
+ *  phone), where `nowrap` would run it off the screen. */
 export function unbrokenHyphens(text: string) {
   return text.split(/(\S+-\S+)/).map((part, i) =>
     i % 2 && part.length <= UNBROKEN_MAX ? (
-      <span key={i} className="whitespace-nowrap">
+      <span key={i} className="inline-block max-w-full">
         {part}
       </span>
     ) : (

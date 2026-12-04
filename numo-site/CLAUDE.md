@@ -30,7 +30,7 @@ src/data/         releases.ts — the versioned changelog rendered by /releases
                   checkContent.ts — build-time warnings for slips in hand-written content
                   faq.tsx — the home page's questions and answers
 src/breakdata/    development-only stress-test content and its on-page switch (never ships)
-public/           setup/ · releases/ · ui/ · wallets/ · logos/ · btcpay/ assets
+public/           fonts/ · setup/ · releases/ · ui/ · wallets/ · logos/ · btcpay/ assets
 ```
 
 ## Commands
@@ -51,6 +51,6 @@ npm run lint
 
 ## Conventions
 
-- **Fonts** are loaded in `src/app/layout.tsx` via `next/font/google` and exposed as CSS variables consumed in `globals.css`. Declare only the weights actually used — each one is a self-hosted file shipped to every visitor.
+- **Fonts** live in `public/fonts/` (versioned names, cached for good by `next.config.ts`), are declared by hand under Fonts in `globals.css`, and are preloaded in `src/app/layout.tsx`. Each face has a measured fallback so nothing moves when the font arrives; a changed file gets a new version in its name and its fallback measured again (see `DESIGN.md`). `src/fonts/` keeps the GC Protage TTF masters, unshipped. The depicted BTCPay and app screens load their own faces through `next/font/google` in their components.
 - **Release notes** are data, not markup: add an entry to `src/data/releases.ts` and put its screenshots under `public/releases/v<version>/`. Not every release has screenshots, and that is fine.
 - **Motion** is load-bearing content here, and `globals.css` carries a global `prefers-reduced-motion` block. Keep it working when adding animation.

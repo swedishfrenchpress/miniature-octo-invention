@@ -152,7 +152,10 @@ export function Hero() {
         </h1>
         <p className="hero-rise text-lead mt-5 max-w-[30rem] text-white/85 [--i:1] md:mt-6">
           Tap to take Bitcoin on any Android with&nbsp;NFC.{" "}
-          <span className="whitespace-nowrap">Zero platform fees.</span>
+          {/* Kept whole on a line of its own rather than broken across two, but
+              allowed to wrap when even a whole line is too short for it
+              (enlarged text on a phone), instead of running off the screen. */}
+          <span className="inline-block max-w-full">Zero platform fees.</span>
         </p>
         <div className="hero-rise mt-8 flex flex-wrap items-center justify-between gap-3 [--i:2] md:mt-10">
           <div className="flex flex-wrap items-center gap-3">
@@ -161,36 +164,38 @@ export function Hero() {
               Setup guide
             </Button>
           </div>
-          {!reducedMotion && (
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? "Play background motion" : "Pause background motion"}
-              aria-pressed={isPaused}
-              className="relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 [transition:box-shadow_200ms_ease,scale_150ms_var(--ease-out-expo)] hover:ring-white/45 active:scale-[0.97]"
-            >
-              {[true, false].map((play) => (
-                <svg
-                  key={play ? "play" : "pause"}
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  aria-hidden="true"
-                  className={`absolute size-4 transition-[opacity,scale,filter] duration-150 ease-[var(--ease-out-expo)] ${
-                    play === isPaused ? "" : "scale-75 opacity-0 blur-[2px]"
-                  }`}
-                >
-                  {play ? (
-                    <path d="M4.75 2.87v10.26a.75.75 0 0 0 1.14.64l8.3-5.13a.75.75 0 0 0 0-1.28l-8.3-5.13a.75.75 0 0 0-1.14.64Z" />
-                  ) : (
-                    <>
-                      <rect x="3.25" y="2.5" width="3.25" height="11" rx="1" />
-                      <rect x="9.5" y="2.5" width="3.25" height="11" rx="1" />
-                    </>
-                  )}
-                </svg>
-              ))}
-            </button>
-          )}
+          {/* Under reduced motion nothing moves, so there is nothing to pause.
+              It is hidden by a media query, not left out by the script: the page
+              is drawn before the script knows the preference, and taking the
+              button out then dropped the hero's words and buttons a line on a phone. */}
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-label={isPaused ? "Play background motion" : "Pause background motion"}
+            aria-pressed={isPaused}
+            className="relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 [transition:box-shadow_200ms_ease,scale_150ms_var(--ease-out-expo)] hover:ring-white/45 active:scale-[0.97] motion-reduce:hidden"
+          >
+            {[true, false].map((play) => (
+              <svg
+                key={play ? "play" : "pause"}
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+                className={`absolute size-4 transition-[opacity,scale,filter] duration-150 ease-[var(--ease-out-expo)] ${
+                  play === isPaused ? "" : "scale-75 opacity-0 blur-[2px]"
+                }`}
+              >
+                {play ? (
+                  <path d="M4.75 2.87v10.26a.75.75 0 0 0 1.14.64l8.3-5.13a.75.75 0 0 0 0-1.28l-8.3-5.13a.75.75 0 0 0-1.14.64Z" />
+                ) : (
+                  <>
+                    <rect x="3.25" y="2.5" width="3.25" height="11" rx="1" />
+                    <rect x="9.5" y="2.5" width="3.25" height="11" rx="1" />
+                  </>
+                )}
+              </svg>
+            ))}
+          </button>
         </div>
       </div>
 
