@@ -55,6 +55,54 @@ export const FULL_RELEASE_NOTES_URL =
 
 export const releases: Release[] = [
   {
+    version: "1.11",
+    date: "2026-12-07",
+    title: "Take cards with Stripe",
+    summary:
+      "Connect your own Stripe account to take contactless cards, Apple Pay, and Google Pay on the same Android device. Plus a cleaner payment screen, automatic brightness for QR codes, and restored support for 32-bit terminals.",
+    heroImage: {
+      src: "/releases/v1.11/hero.png",
+      alt: "Numo v1.11 release artwork showing Numo and Stripe app icons beside a handheld till taking a contactless card payment",
+      width: 1920,
+      height: 1080,
+    },
+    downloadUrl: "https://github.com/cashubtc/Numo/releases/tag/v1.11",
+    highlights: [
+      {
+        title: "Stripe Tap to Pay, no card reader",
+        body: "Connect your Stripe account after onboarding or in Settings under Card payments, with guided restricted-key setup and a built-in check before turning cards on. Any Android 13 or newer device with NFC can take contactless cards, phones, and watches. Card sales settle directly to Stripe, stay separate from your Cashu wallet, and show up in Activity, receipts, webhooks, and CSV exports.",
+        image: {
+          src: "/releases/v1.11/stripe-setup.png",
+          alt: "Numo v1.11 Connect Stripe key screen and Check setup screen reading Ready to take cards",
+          width: 1920,
+          height: 1080,
+        },
+      },
+      {
+        title: "A\u00a0cleaner payment screen",
+        body: "Checkout now leads with the amount on top and exact sats underneath, followed by a rounded QR code, a tap-to-pay indicator, and a Pay with card button when Stripe is connected. Bitcoin NFC taps and card taps share the same tap and result screens, start faster, and recover cleanly if interrupted.",
+        image: {
+          src: "/releases/v1.11/checkout.png",
+          alt: "Numo v1.11 payment screen showing the amount on top, a rounded QR code, a tap indicator, and a Pay with card button",
+          width: 1920,
+          height: 1080,
+        },
+      },
+      {
+        title: "Automatic brightness for QR codes",
+        body: "Numo turns screen brightness up while a payment QR code is on screen so customer cameras read it straight away, then restores your brightness as soon as you leave. On by default, with a toggle in Settings under Theme, then Display.",
+      },
+      {
+        title: "Back on older handheld terminals",
+        body: "Restored native support for 32-bit Android point-of-sale devices, along with layout fixes that keep the amount visible on compact screens like the Sunmi V2s when an offline or NFC banner appears.",
+      },
+      {
+        title: "Plus",
+        body: "Consistent bottom sheets and text weights across the app, steadier colors when Android forces dark mode, and stable releases that now publish to Zapstore automatically.",
+      },
+    ],
+  },
+  {
     version: "1.10",
     date: "2026-11-13",
     title: "Arkoor and in-app updates",
