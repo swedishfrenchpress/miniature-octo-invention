@@ -14,6 +14,7 @@ const NFC_WALLETS = [
 const LIGHTNING_WALLETS = [
   { name: "Alby Go", image: "/wallets/albygo.webp" },
   { name: "Blink Wallet", image: "/wallets/blinkwallet.jpg" },
+  { name: "Blitz Wallet", image: "/wallets/blitz.jpg" },
   { name: "Cash App", image: "/wallets/cashapp.svg" },
   { name: "Fedi", image: "/wallets/fedi.jpg" },
   { name: "Muun", image: "/wallets/muun.png" },
